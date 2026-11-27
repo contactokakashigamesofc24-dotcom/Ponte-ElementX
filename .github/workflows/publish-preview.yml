@@ -1,0 +1,38 @@
+name: Publish complete-client preview APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful preview build run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the already verified preview build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          mkdir -p dist
+          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "Ponte-full-client-debug-preview" --dir dist
+          test -s dist/Ponte-full-client-preview.apk
+      - name: Create public prerelease with direct APK download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          SOURCE_SHA=$(gh run view "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)
+          gh release create ponte-fullclient-preview-2026-11-27 dist/Ponte-full-client-preview.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SOURCE_SHA" \
+            --title "Ponte — prévia do cliente completo (debug)" \
+            --notes 'Prévia instalável do cliente Matrix completo baseado no Element X Android, adaptado com o nome e a identidade Ponte. Este APK de depuração usa o identificador com sufixo .debug; instala ao lado do Ponte 0.3.0 e não o substitui. Build de prévia compilado e verificado; ainda não testado no telefone. Login SSO, sessão do protótipo, criptografia E2EE, envio/recebimento, chamadas e notificações precisam ser validados antes de uso sensível. Código-fonte derivado e avisos de licença AGPL-3.0: https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX/tree/ponte-migration (commit ce28e49d136c42ec99c151b4c41d5bca744d6cfc).'
+            --prerelease
