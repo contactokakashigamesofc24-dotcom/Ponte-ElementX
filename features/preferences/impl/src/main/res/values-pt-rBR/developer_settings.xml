@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="developer_app_options_title">Opções do desenvolvedor do aplicativo</string>
+    <string name="developer_feature_flags">Recursos</string>
+    <string name="developer_element_call">Chamadas do Ponte</string>
+    <string name="developer_rust_sdk">SDK Rust</string>
+    <string name="developer_tracing_log_level">Nível de registro de rastreamento</string>
+    <string name="developer_requires_app_reboot">É necessário reiniciar o aplicativo</string>
+    <string name="developer_trace_logs_per_sdk_feature">Ativar registros de rastreamento por recurso do SDK</string>
+    <string name="developer_crash">Falha</string>
+    <string name="developer_crash_the_app">Forçar falha do aplicativo 💥</string>
+    <string name="developer_git">Git</string>
+    <string name="developer_git_branch">Ramificação do Git</string>
+    <string name="developer_git_sha">Identificador SHA do Git</string>
+    <string name="developer_log_level_error">Erro</string>
+    <string name="developer_log_level_warn">Aviso</string>
+    <string name="developer_log_level_info">Informação</string>
+    <string name="developer_log_level_debug">Depuração</string>
+    <string name="developer_log_level_trace">Rastreamento</string>
+    <string name="developer_trace_pack_event_cache">Cache de eventos</string>
+    <string name="developer_trace_pack_send_queue">Fila de envio</string>
+    <string name="developer_trace_pack_timeline">Linha do tempo</string>
+    <string name="developer_trace_pack_notification_client">Cliente de notificações</string>
+    <string name="developer_trace_pack_sync_profiling">Análise de desempenho da sincronização</string>
+    <string name="developer_trace_pack_latest_events">Eventos recentes</string>
+</resources>

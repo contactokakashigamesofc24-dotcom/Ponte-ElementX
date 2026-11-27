@@ -60,16 +60,16 @@ fun AppDeveloperSettingsView(
             onClick = { state.eventSink(AppDeveloperSettingsEvent.SetDeveloperModeEnabled(!state.isDeveloperModeEnabled)) }
         )
         PreferenceCategory(
-            title = "Feature flags",
+            title = stringResource(R.string.developer_feature_flags),
             showTopDivider = false,
         ) {
             FeatureListContent(state)
         }
         ElementCallCategory(state = state)
-        PreferenceCategory(title = "Rust SDK") {
+        PreferenceCategory(title = stringResource(R.string.developer_rust_sdk)) {
             PreferenceDropdown(
-                title = "Tracing log level",
-                supportingText = "Requires app reboot",
+                title = stringResource(R.string.developer_tracing_log_level),
+                supportingText = stringResource(R.string.developer_requires_app_reboot),
                 selectedOption = state.tracingLogLevel.dataOrNull(),
                 options = LogLevelItem.entries.toImmutableList(),
                 onSelectOption = { logLevel ->
@@ -77,16 +77,24 @@ fun AppDeveloperSettingsView(
                 }
             )
         }
-        PreferenceCategory(title = "Enable trace logs per SDK feature") {
+        PreferenceCategory(title = stringResource(R.string.developer_trace_logs_per_sdk_feature)) {
             Text(
-                text = "Requires app reboot",
+                text = stringResource(R.string.developer_requires_app_reboot),
                 style = ElementTheme.typography.fontBodyMdRegular,
                 color = ElementTheme.colors.textSecondary,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
             )
             for (logPack in TraceLogPack.entries) {
                 PreferenceSwitch(
-                    title = logPack.title,
+                    title = when (logPack.key) {
+                        "event_cache" -> stringResource(R.string.developer_trace_pack_event_cache)
+                        "send_queue" -> stringResource(R.string.developer_trace_pack_send_queue)
+                        "timeline" -> stringResource(R.string.developer_trace_pack_timeline)
+                        "notification_client" -> stringResource(R.string.developer_trace_pack_notification_client)
+                        "sync_profiling" -> stringResource(R.string.developer_trace_pack_sync_profiling)
+                        "latest_events" -> stringResource(R.string.developer_trace_pack_latest_events)
+                        else -> logPack.title
+                    },
                     isChecked = state.tracingLogPacks.contains(logPack),
                     onCheckedChange = { isChecked -> state.eventSink(AppDeveloperSettingsEvent.ToggleTracingLogPack(logPack, isChecked)) }
                 )
@@ -95,10 +103,10 @@ fun AppDeveloperSettingsView(
         RageshakePreferencesView(
             state = state.rageshakeState,
         )
-        PreferenceCategory(title = "Crash") {
+        PreferenceCategory(title = stringResource(R.string.developer_crash)) {
             ListItem(
                 content = {
-                    Text("Crash the app 💥")
+                    Text(stringResource(R.string.developer_crash_the_app))
                 },
                 onClick = { error("This crash is a test.") }
             )
@@ -117,14 +125,14 @@ private fun GitCategory(
     gitSha: String,
     onCopyToClipboard: (String) -> Unit,
 ) {
-    PreferenceCategory(title = "Git") {
+    PreferenceCategory(title = stringResource(R.string.developer_git)) {
         ListItem(
-            content = { Text("Git branch") },
+            content = { Text(stringResource(R.string.developer_git_branch)) },
             supportingContent = { Text(text = gitBranch) },
             onClick = { onCopyToClipboard(gitBranch) }
         )
         ListItem(
-            content = { Text("Git SHA") },
+            content = { Text(stringResource(R.string.developer_git_sha)) },
             supportingContent = { Text(text = gitSha) },
             onClick = { onCopyToClipboard(gitSha) }
         )
@@ -135,7 +143,7 @@ private fun GitCategory(
 private fun ElementCallCategory(
     state: AppDeveloperSettingsState,
 ) {
-    PreferenceCategory(title = "Element Call") {
+    PreferenceCategory(title = stringResource(R.string.developer_element_call)) {
         val callUrlState = state.customElementCallBaseUrlState
 
         val supportingText = if (callUrlState.baseUrl.isNullOrEmpty()) {

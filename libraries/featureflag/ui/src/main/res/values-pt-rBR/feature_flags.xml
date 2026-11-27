@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ff_show_blocked_title">Mostrar detalhes de usuários bloqueados</string>
+    <string name="ff_show_blocked_description">Mostrar o nome e a foto dos usuários bloqueados na lista de bloqueados.</string>
+    <string name="ff_sync_on_push_title">Sincronizar ao receber notificações push</string>
+    <string name="ff_sync_on_push_description">Iniciar a sincronização das salas quando uma notificação push for recebida.</string>
+    <string name="ff_signed_device_title">Excluir dispositivos não verificados ao enviar ou receber mensagens</string>
+    <string name="ff_signed_device_description">Esta opção controla como as chaves da criptografia de ponta a ponta (E2EE) são compartilhadas. Ao ativá-la, dispositivos que não foram verificados explicitamente por seus proprietários não serão incluídos. Para aplicar a alteração, feche e abra o aplicativo novamente.</string>
+    <string name="ff_print_logs_title">Exibir registros no Logcat</string>
+    <string name="ff_print_logs_description">Além de salvar os registros em arquivos, exibi-los no Logcat. É necessário reiniciar o aplicativo para aplicar a alteração.\n\nAVISO: os registros ficarão visíveis nos registros do dispositivo e isso poderá afetar o desempenho. Este recurso não deve ser usado diariamente em versões de lançamento.</string>
+    <string name="ff_media_quality_title">Escolher a qualidade da mídia a cada envio</string>
+    <string name="ff_media_quality_description">Permitir escolher a qualidade da mídia para cada arquivo enviado.</string>
+    <string name="ff_threads_title">Respostas em tópicos</string>
+    <string name="ff_threads_description">Exibir as mensagens de cada tópico em uma linha do tempo própria. É necessário reiniciar o aplicativo para aplicar completamente esta opção.</string>
+    <string name="ff_multi_account_title">Várias contas</string>
+    <string name="ff_multi_account_description">Permitir conectar mais de uma conta ao mesmo tempo.\n\nAVISO: este recurso é EXPERIMENTAL e INSTÁVEL.</string>
+    <string name="ff_qr_login_title">Entrar com código QR</string>
+    <string name="ff_qr_login_description">Permitir entrar em outros dispositivos usando um código QR.</string>
+    <string name="ff_black_theme_title">Tema preto</string>
+    <string name="ff_black_theme_description">Permitir selecionar o tema preto para economizar bateria em telas OLED.</string>
+    <string name="ff_validate_network_title">Verificar a conexão com a internet ao agendar a busca de notificações</string>
+    <string name="ff_validate_network_description">Buscar eventos para notificações push somente quando o dispositivo estiver conectado à internet. Ativar esta opção pode causar problemas em ambientes isolados de rede.</string>
+    <string name="ff_jump_unread_title">Ir para mensagens não lidas</string>
+    <string name="ff_jump_unread_description">Mostrar um botão para ir até o marcador de leitura e um contador no botão de rolagem até o fim quando chegarem mensagens novas enquanto você estiver em outra parte da conversa.</string>
+    <string name="ff_slash_commands_title">Interpretar comandos com barra no campo de mensagem</string>
+    <string name="ff_slash_commands_description">Permitir interpretar comandos com barra no campo de mensagem e executar a ação correspondente.</string>
+    <string name="ff_auto_pagination_title">Carregar mensagens antigas automaticamente</string>
+    <string name="ff_auto_pagination_description">Permitir que o aplicativo carregue mensagens antigas das salas em segundo plano.\nÉ necessário reiniciar o aplicativo para aplicar esta opção.</string>
+    <string name="ff_unread_count_title">Contagem de mensagens não lidas</string>
+    <string name="ff_unread_count_description">Mostrar a quantidade de mensagens não lidas no indicador da lista de salas.</string>
+    <string name="ff_gallery_title">Enviar várias mídias na mesma mensagem</string>
+    <string name="ff_gallery_description">Permitir enviar vários arquivos de mídia em uma única mensagem.</string>
+    <string name="ff_knock_title">Solicitar acesso à sala</string>
+    <string name="ff_knock_description">Permitir criar salas em que outras pessoas possam solicitar acesso.</string>
+    <string name="ff_message_search_title">Buscar mensagens</string>
+    <string name="ff_message_search_description">Indexar mensagens localmente para permitir buscas. Somente as mensagens recebidas enquanto a opção estiver ativada serão indexadas.</string>
+    <string name="ff_new_renderer_title">Novo formato de exibição de mensagens</string>
+    <string name="ff_new_renderer_description">Exibir mensagens formatadas usando Jetpack Compose, em vez da visualização do editor de texto formatado.</string>
+    <string name="ff_native_calls_title">Chamadas nativas (experimental)</string>
+    <string name="ff_native_calls_description">Fazer chamadas usando o MatrixRTC nativo, em vez do WebView do Element Call.</string>
+    <string name="ff_other_accounts_notifications_title">Receber notificações de outras contas conectadas</string>
+    <string name="ff_other_accounts_notifications_description">Receber notificações push de eventos enviados por outras contas conectadas neste dispositivo. Isso pode gerar notificações duplicadas quando houver várias contas conectadas no mesmo aparelho; use este recurso somente para testes.</string>
+    <string name="ff_timeline_animations_title">Animações na linha do tempo</string>
+    <string name="ff_timeline_animations_description">Ativar animações na linha do tempo para deixar a experiência mais fluida.</string>
+</resources>

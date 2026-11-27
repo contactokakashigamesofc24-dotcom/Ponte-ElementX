@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="developer_app_options_title">Application developer options</string>
+    <string name="developer_feature_flags">Feature flags</string>
+    <string name="developer_element_call">Element Call</string>
+    <string name="developer_rust_sdk">Rust SDK</string>
+    <string name="developer_tracing_log_level">Tracing log level</string>
+    <string name="developer_requires_app_reboot">Requires app reboot</string>
+    <string name="developer_trace_logs_per_sdk_feature">Enable trace logs per SDK feature</string>
+    <string name="developer_crash">Crash</string>
+    <string name="developer_crash_the_app">Crash the app 💥</string>
+    <string name="developer_git">Git</string>
+    <string name="developer_git_branch">Git branch</string>
+    <string name="developer_git_sha">Git SHA</string>
+    <string name="developer_log_level_error">Error</string>
+    <string name="developer_log_level_warn">Warn</string>
+    <string name="developer_log_level_info">Info</string>
+    <string name="developer_log_level_debug">Debug</string>
+    <string name="developer_log_level_trace">Trace</string>
+    <string name="developer_trace_pack_event_cache">Event Cache</string>
+    <string name="developer_trace_pack_send_queue">Send Queue</string>
+    <string name="developer_trace_pack_timeline">Timeline</string>
+    <string name="developer_trace_pack_notification_client">Notification Client</string>
+    <string name="developer_trace_pack_sync_profiling">Sync Profiling</string>
+    <string name="developer_trace_pack_latest_events">Latest Events</string>
+</resources>

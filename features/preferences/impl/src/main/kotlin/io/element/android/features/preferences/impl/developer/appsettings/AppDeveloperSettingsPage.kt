@@ -11,6 +11,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.res.stringResource
+import io.element.android.features.preferences.impl.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.element.android.libraries.designsystem.components.preferences.PreferencePage
@@ -33,7 +35,7 @@ fun AppDeveloperSettingsPage(
         onBackClick = {
             onBackClick()
         },
-        title = "Application developer options",
+        title = stringResource(R.string.developer_app_options_title),
     ) {
         AppDeveloperSettingsView(
             state = state,
