@@ -7,6 +7,10 @@ on:
         description: Successful preview build run ID
         required: true
         type: string
+      release_tag:
+        description: Unique release tag for the verified preview
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -28,11 +32,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           SOURCE_SHA=$(gh run view "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)
-          gh release create ponte-fullclient-preview-2026-11-27 dist/Ponte-full-client-preview.apk \
+          NOTES="Prévia instalável do cliente Matrix completo baseada no Element X Android, adaptada com identidade Ponte. Corrige os metadados do cliente OAuth: a URL do cliente agora corresponde ao domínio reverso do esquema de retorno Matrix. APK debug isolado, com identificador .debug; instala ao lado do Ponte 0.3.0 e não o substitui. Build compilado e APK verificado, mas o login SSO e o fluxo E2EE ainda precisam ser testados no aparelho. Não use para mensagens sensíveis até essa validação. Código-fonte do fork, commit $SOURCE_SHA: https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX/tree/ponte-migration — licença AGPL-3.0 e avisos preservados."
+          gh release create "$RELEASE_TAG" dist/Ponte-full-client-preview.apk \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SOURCE_SHA" \
-            --title "Ponte — prévia do cliente completo (debug)" \
-            --notes 'Prévia instalável do cliente Matrix completo baseado no Element X Android, adaptado com o nome e a identidade Ponte. Este APK de depuração usa o identificador com sufixo .debug; instala ao lado do Ponte 0.3.0 e não o substitui. Build de prévia compilado e verificado; ainda não testado no telefone. Login SSO, sessão do protótipo, criptografia E2EE, envio/recebimento, chamadas e notificações precisam ser validados antes de uso sensível. Código-fonte derivado e avisos de licença AGPL-3.0: https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX/tree/ponte-migration (commit ce28e49d136c42ec99c151b4c41d5bca744d6cfc).'
+            --title "Ponte — prévia do cliente completo (correção SSO)" \
+            --notes "$NOTES" \
             --prerelease
