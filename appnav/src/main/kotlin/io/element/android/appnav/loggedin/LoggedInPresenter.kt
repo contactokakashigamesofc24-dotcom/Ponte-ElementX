@@ -8,7 +8,6 @@
 
 package io.element.android.appnav.loggedin
 
-import android.Manifest
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -64,7 +63,7 @@ class LoggedInPresenter(
     permissionsPresenterFactory: PermissionsPresenter.Factory,
 ) : Presenter<LoggedInState> {
     private val localNetworkPermissionsPresenter: PermissionsPresenter =
-        permissionsPresenterFactory.create(Manifest.permission.ACCESS_LOCAL_NETWORK)
+        permissionsPresenterFactory.create("android.permission.ACCESS_LOCAL_NETWORK")
 
     @Composable
     override fun present(): LoggedInState {
