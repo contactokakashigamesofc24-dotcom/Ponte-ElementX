@@ -7,6 +7,7 @@
 
 package io.element.android.libraries.permissions.impl.localnetwork
 
+import android.Manifest
 import android.os.Build
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -23,8 +24,8 @@ class DefaultLocalNetworkPermissionAdvisor(
     private val buildVersionSdkIntProvider: BuildVersionSdkIntProvider,
 ) : LocalNetworkPermissionAdvisor {
     override suspend fun shouldRequestPermissionFor(homeserverUrl: String): Boolean {
-        if (!buildVersionSdkIntProvider.isAtLeast(37)) return false
-        if (permissionStateProvider.isPermissionGranted("android.permission.ACCESS_LOCAL_NETWORK")) return false
+        if (!buildVersionSdkIntProvider.isAtLeast(Build.VERSION_CODES.CINNAMON_BUN)) return false
+        if (permissionStateProvider.isPermissionGranted(Manifest.permission.ACCESS_LOCAL_NETWORK)) return false
         return when (classifier.classify(homeserverUrl)) {
             LocalNetworkClassification.LocalIp -> true
             LocalNetworkClassification.PublicIp,
