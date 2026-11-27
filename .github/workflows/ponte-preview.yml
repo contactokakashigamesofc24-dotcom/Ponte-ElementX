@@ -27,14 +27,14 @@ jobs:
       - name: Install Android SDK 37
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
       - name: Compile full client debug preview
         run: ./gradlew --no-daemon :app:assembleFdroidDebug --stacktrace
       - name: Verify build and stage preview APK
         run: |
           APK=$(find app/build/outputs/apk/fdroid/debug -type f -name '*universal-debug.apk' | head -n 1)
           test -n "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose "$APK"
           mkdir -p dist
           cp "$APK" dist/Ponte-full-client-preview.apk
       - name: Upload debug preview artifact
