@@ -27,6 +27,11 @@ import extension.setupDependencyInjection
 import extension.testCommonDependencies
 import java.util.Locale
 
+val ponteStoreFile = System.getenv("PONTE_SIGNING_KEYSTORE")
+val ponteStorePassword = System.getenv("PONTE_SIGNING_PASSWORD")
+val ponteKeyAlias = System.getenv("PONTE_SIGNING_ALIAS")
+val hasPonteSigning = !ponteStoreFile.isNullOrBlank() && !ponteStorePassword.isNullOrBlank() && !ponteKeyAlias.isNullOrBlank()
+
 plugins {
     id("io.element.android-compose-application")
     // When using precompiled plugins, we need to apply the firebase plugin like this
@@ -96,6 +101,14 @@ android {
             storeFile = file("./signature/debug.keystore")
             storePassword = "android"
         }
+        if (hasPonteSigning) {
+            register("pontePermanent") {
+                storeFile = file(ponteStoreFile!!)
+                storePassword = ponteStorePassword
+                keyAlias = ponteKeyAlias
+                keyPassword = ponteStorePassword
+            }
+        }
         register("nightly") {
             keyAlias = environmentOrGradleValue("ELEMENT_ANDROID_NIGHTLY_KEYID", "signing.element.nightly.keyId")
             keyPassword = environmentOrGradleValue("ELEMENT_ANDROID_NIGHTLY_KEYPASSWORD", "signing.element.nightly.keyPassword")
@@ -132,7 +145,11 @@ android {
                 "login_redirect_scheme",
                 oAuthRedirectSchemeBase,
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasPonteSigning) {
+                signingConfigs.getByName("pontePermanent")
+            } else {
+                signingConfigs.getByName("debug")
+            }
 
             optimization {
                 enable = true
