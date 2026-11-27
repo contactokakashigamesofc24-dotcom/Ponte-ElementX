@@ -11,11 +11,11 @@ object BuildTimeConfig {
     val METADATA_HOST_REVERSED: String? = "com.github.contactokakashigamesofc24-dotcom.ponte"
     val OAUTH_CLIENT_URL_PATH: String? = "apps/android"
     val URL_WEBSITE: String? = "https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX"
-    val URL_LOGO: String? = null
+    val URL_LOGO: String? = "https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX/blob/ponte-migration/appicon/element/src/main/ic_launcher-playstore.png?raw=true"
     val URL_COPYRIGHT: String? = null
-    val URL_ACCEPTABLE_USE: String? = null
-    val URL_PRIVACY: String? = null
-    val URL_POLICY: String? = null
+    val URL_ACCEPTABLE_USE: String? = "https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX"
+    val URL_PRIVACY: String? = "https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX"
+    val URL_POLICY: String? = "https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX"
     val SERVICES_MAPTILER_BASE_URL: String? = null
     val SERVICES_MAPTILER_APIKEY: String? = null
     val SERVICES_MAPTILER_LIGHT_MAPID: String? = null
