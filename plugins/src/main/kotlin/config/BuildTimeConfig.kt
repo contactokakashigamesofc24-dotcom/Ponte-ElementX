@@ -8,9 +8,9 @@ package config
 object BuildTimeConfig {
     const val APPLICATION_ID = "com.luizfernando.ponte"
     const val APPLICATION_NAME = "Ponte"
-    val METADATA_HOST_REVERSED: String? = "com.luizfernando.ponte"
+    val METADATA_HOST_REVERSED: String? = "com.github.contactokakashigamesofc24-dotcom.ponte"
     val OAUTH_CLIENT_URL_PATH: String? = "apps/android"
-    val URL_WEBSITE: String? = null
+    val URL_WEBSITE: String? = "https://github.com/contactokakashigamesofc24-dotcom/Ponte-ElementX"
     val URL_LOGO: String? = null
     val URL_COPYRIGHT: String? = null
     val URL_ACCEPTABLE_USE: String? = null
